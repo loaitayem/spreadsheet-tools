@@ -203,9 +203,9 @@ function preflightCsv(rawText) {
   let duplicatesRemoved = 0;
   let currencyFixed = 0;
   const cleanCurrency = (v) => {
-    const mNeg = v.match(/^\(\s*\$?\s*([\d,]+(?:\.\d+)?)\s*\)$/);
+    const mNeg = v.match(/^\(\s*\$?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*\)$/);
     if (mNeg) { currencyFixed++; return `-${mNeg[1].replace(/,/g, "")}`; }
-    const mPos = v.match(/^\$\s*([\d,]+(?:\.\d+)?)$/);
+    const mPos = v.match(/^\$\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)$/);
     if (mPos) { currencyFixed++; return mPos[1].replace(/,/g, ""); }
     return v;
   };
