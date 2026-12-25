@@ -1,3 +1,4 @@
+/* (c) 2026 FABROQ LLC. Terms of use: https://loaitayem.github.io/fabroq-free-tools/terms/ */
 // Zero-dependency interactive calculators (pure functions exported for Node verification too)
 function calcMargin(price, buyerShip, directCost, feePct, fixedFee) {
   const gross = Math.max(0, Number(price) || 0) + Math.max(0, Number(buyerShip) || 0);
